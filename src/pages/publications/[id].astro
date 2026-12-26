@@ -1,0 +1,57 @@
+---
+import Page from '../../components/Page.astro';
+import PaperInfo from '../../components/PaperInfo.astro';
+import Gallery from '../../components/Gallery.astro';
+import { domestic, international, type Publication } from '../../research';
+import { base } from '../../site';
+
+export function getStaticPaths() {
+  return [...international, ...domestic].map(paper => ({
+    params: { id: paper.id }, props: { paper },
+  }));
+}
+
+interface Props { paper: Publication }
+const { paper } = Astro.props;
+const [lead, ...details] = paper.media;
+const { poster } = paper;
+---
+<Page current="publications" pageTitle={paper.title} description={paper.venue}>
+  <article class="wrap story">
+    <a class="back" href={base + 'publications/#' + paper.id}>← Publications</a>
+    <h1>{paper.title}</h1>
+    <p class="venue">{paper.type}</p>
+    <PaperInfo paper={paper}/>
+    <div class="links">
+      {Object.entries(paper.links).map(([label, href]) => (
+        <a class="external" href={href}>{label}</a>
+      ))}
+      {poster && <a class="external" href={poster.pdf}>Poster PDF</a>}
+    </div>
+    <Gallery items={[lead]} title={lead.caption || paper.title} layout="paper" />
+    {paper.abstract && (
+      <section class="abstract">
+        <h2>Abstract</h2>
+        <p class="story-copy">{paper.abstract}</p>
+      </section>
+    )}
+    {details.length > 0 && <Gallery items={details} title={paper.title} layout="paper" />}
+    {poster && (
+      <section class="conference-poster">
+        <h2>Poster</h2>
+        <a href={poster.pdf} aria-label={'Open poster PDF for ' + paper.title}>
+          <img loading="lazy" src={poster.image} alt={paper.title + ' — conference poster'} />
+        </a>
+      </section>
+    )}
+  </article>
+</Page>
+<style>
+  .story h1 { font-size: clamp(1.75rem, 3.4vw, 2.7rem); }
+  .story > .venue { margin-bottom: .8rem; }
+  .story .links { margin: .75rem 0 1.25rem; }
+  .abstract, .conference-poster { margin-top: var(--story-gap); }
+  .abstract p { margin-top: 1rem; }
+  .conference-poster a { display: block; max-width: 640px; margin: 1.25rem auto 0; }
+  .conference-poster img { display: block; width: 100%; }
+</style>

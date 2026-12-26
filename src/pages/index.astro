@@ -1,0 +1,61 @@
+---
+import Page from '../components/Page.astro';
+import Orbit from '../components/Orbit.astro';
+import Trace from '../components/Trace.astro';
+import Thumbnail from '../components/Thumbnail.astro';
+import { previews } from '../previews';
+import { historySections } from '../history';
+import { base, topics } from '../navigation';
+import { name, role, subtitles, profileLinks } from '../profile';
+---
+<Page>
+  <section id="about" class="cover" aria-labelledby="name">
+    <Orbit />
+    <Trace />
+    <canvas id="wave" aria-hidden="true"></canvas>
+    <div class="wrap bio">
+      <h1 id="name">
+        <span class="plain">{name}<span>.</span></span>
+      </h1>
+      <p class="role"><span class="plain">{role}</span></p>
+      <p class="intro">{subtitles.map(text => <span class="plain">{text}</span>)}</p>
+    </div>
+  </section>
+  <section class="wrap overview" aria-label="Portfolio sections">
+    <div class="section-grid">
+      {topics.map(({ slug, title }) => (
+        <a href={base + slug + '/'}>
+          <Thumbnail slug={slug === 'projects' ? 'fbt' : slug} media={previews[slug].media} />
+          <div class="section-name">{title}<span aria-hidden="true">→</span></div>
+        </a>
+      ))}
+    </div>
+  </section>
+  <div class="wrap history">
+    {historySections.map(({ id, title, entries }) => (
+      <section aria-labelledby={id}>
+        <h2 id={id}>{title}</h2>
+        <ul>
+          {entries.map(({ organization, position, dates }) => (
+            <li>
+              <span><strong>{organization}</strong> <span class="position">{position.split(', ')[0]}</span></span>
+              <span class="dates">{dates}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+  <section class="wrap category contact" aria-labelledby="contact">
+    <h2 id="contact">Links</h2>
+    <div class="links">
+      {Object.entries(profileLinks).map(([label, href]) => href && (
+        <a class="external" href={href}>{label}</a>
+      ))}
+    </div>
+  </section>
+</Page>
+<script>
+  import { mountWave } from '../themes/wave';
+  mountWave(document.querySelector<HTMLCanvasElement>('#wave')!);
+</script>

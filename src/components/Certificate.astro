@@ -1,0 +1,27 @@
+---
+interface Props { src: string; alt: string }
+const { src, alt } = Astro.props;
+// Map the visible document corners to the frame. Keep the original photos intact.
+const frames = [
+  ['kcgs-thesis/award.webp', 464/654, 'matrix3d(1.195572,-.005481,.007347,0, -.005468,1.23053,-.049881,0, 0,0,1,0, 0,0,0,1) translate(-6.1111%,-3.4674%)'],
+  ['kcgs-physicsfc/award.webp', 463/654, 'matrix3d(1.384198,.057693,-.029605,0, -.036768,1.486435,-.121372,0, 0,0,1,0, 0,0,0,1) translate(-7.8859%,-5.6865%)'],
+  ['model-car-2017/01.webp', 653/927, 'matrix3d(1.099221,0,.003382,0, .007054,1.143521,-.035447,0, 0,0,1,0, 0,0,0,1) translate(-5.6944%,0)'],
+] as const;
+const frame = frames.find(([file]) => src.endsWith('/awards/' + file));
+---
+{frame ? (
+  <span class="document-frame" style={{'--aspect': String(frame[1])}}>
+    <img src={src} alt={alt} loading="lazy" style={{transform: 'perspective(100cqw) ' + frame[2]}} />
+  </span>
+) : <img class="original" src={src} alt={alt} loading="lazy" />}
+<style>
+  .document-frame {
+    display: block; position: relative; overflow: hidden; container-type: inline-size;
+    width: calc(56.25% * var(--aspect)); aspect-ratio: var(--aspect); margin-inline: auto;
+  }
+  .document-frame img { position: absolute; inset: 0; width: 100%; height: auto; transform-origin: top left; }
+  :global(dialog) .document-frame { width: min(92vw, calc(82dvh * var(--aspect))); }
+  :global(.media-grid) .document-frame { width: 100%; }
+  .original { display: block; width: 100%; aspect-ratio: 16/9; object-fit: contain; }
+  :global(dialog) .original { width: auto; max-width: 92vw; max-height: 82dvh; aspect-ratio: auto; }
+</style>

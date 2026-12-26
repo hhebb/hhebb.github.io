@@ -1,0 +1,25 @@
+---
+import { projects, projectUrl, projectThumbnail } from '../projects';
+import Thumbnail from './Thumbnail.astro';
+---
+<div class="project-list">
+  {projects.map(project => (
+    <a class="work-row" href={projectUrl(project.slug)}>
+      <Thumbnail slug={project.slug} media={projectThumbnail(project)} />
+      <div>
+        <div class="info">
+          <span class="venue">{project.kind}</span>
+          {project.period && <span class="date">{project.period}</span>}
+        </div>
+        <h2 class="work-title">{project.title}</h2>
+        <p>{project.summary}</p>
+      </div>
+    </a>
+  ))}
+</div>
+<style>
+  .project-list { padding-bottom: 2rem; }
+  .info { display: flex; align-items: baseline; flex-wrap: wrap; gap: .4rem 1rem; }
+  .date { color: var(--muted); font: .83rem/1.4 ui-monospace, monospace; }
+  p { font-size: .96rem; line-height: 1.6; color: var(--muted); max-width: 68ch; }
+</style>

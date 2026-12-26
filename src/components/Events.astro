@@ -1,0 +1,28 @@
+---
+import Gallery from './Gallery.astro';
+import { events } from '../events';
+---
+<div class="event-list">
+  {events.map(({region, entries}) => (
+    <section class="region">
+      <h2>{region}</h2>
+      <div class="albums">
+        {entries.filter(entry => entry.items.length).map(({title, items}) => (
+          <div class="album">
+            <h3>{title}</h3>
+            <Gallery title={title} items={items} layout="event" />
+          </div>
+        ))}
+      </div>
+    </section>
+  ))}
+</div>
+<style>
+  .event-list { padding-bottom: 2rem; }
+  .albums { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+  .album { min-width: 0; }
+  .album h3 { margin: 1.25rem 0 .7rem; font-size: 1.1rem; }
+  @media (max-width: 700px) {
+    .albums { grid-template-columns: minmax(0, 1fr); gap: .5rem; }
+  }
+</style>

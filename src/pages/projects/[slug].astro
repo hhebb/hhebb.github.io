@@ -1,0 +1,42 @@
+---
+import Page from '../../components/Page.astro';
+import Gallery from '../../components/Gallery.astro';
+import { projects, projectUrl } from '../../projects';
+import { base } from '../../navigation';
+
+export function getStaticPaths() {
+  return projects.map((project, index) => ({
+    params: { slug: project.slug },
+    props: { project, next: projects[(index + 1) % projects.length] },
+  }));
+}
+
+type Project = typeof projects[number];
+interface Props { project: Project; next: Project }
+const { project, next } = Astro.props;
+const media = project.media ?? [];
+---
+<Page current="projects" pageTitle={project.title} description={project.summary}>
+  <article class="wrap story">
+    <a class="back" href={base + 'projects/'}>← Projects</a>
+    <h1>{project.title}</h1>
+    <p class="venue">{[project.kind, project.period].filter(Boolean).join(' · ')}</p>
+    <div class="story-copy">
+      {project.paragraphs.map(paragraph => <p>{paragraph}</p>)}
+    </div>
+    {media.length > 0 && <Gallery title={project.title} items={media} layout="project" wideFirst={project.wideFirst} />}
+    {project.links && <div class="links">
+      {Object.entries(project.links).map(([label, href]) => (
+        <a class:list={{ external: href.startsWith('https://') }} href={href}>{label}</a>
+      ))}
+    </div>}
+    <a class="next" href={projectUrl(next.slug)}>
+      <span class="venue">Next project</span>
+      <span>{next.title} →</span>
+    </a>
+  </article>
+</Page>
+<style>
+  .story-copy p + p { margin-top: 1.1em; }
+  .next { display: grid; gap: .5rem; margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); font-weight: 650; }
+</style>

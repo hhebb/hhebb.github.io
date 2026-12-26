@@ -1,0 +1,44 @@
+---
+import { base } from '../site';
+import { youtubeEmbed } from '../media';
+import { international, domestic } from '../research';
+import PaperInfo from './PaperInfo.astro';
+
+const groups = [
+  { heading: 'International', papers: international },
+  { heading: 'Domestic', papers: domestic },
+];
+---
+<div class="records publications">
+  {groups.map(({heading, papers}) => (
+    <section class="region">
+      <h2>{heading}</h2>
+      {papers.map(paper => (
+        <div class="work-row" id={paper.id}>
+          <div class="figure-thumb">
+            {paper.thumbnail?.kind === 'youtube' ? (
+              <iframe src={youtubeEmbed(paper.thumbnail.src, true)} title={paper.title + ' — demo'}
+                loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+            ) : (
+              <img src={paper.thumbnail?.src ?? paper.media[0].src} alt="" loading="lazy"/>
+            )}
+          </div>
+          <a href={base + 'publications/' + paper.id + '/'}>
+            <p class="venue">{paper.type}</p>
+            <h3 class="work-title">{paper.title}</h3>
+            <PaperInfo paper={paper}/>
+          </a>
+        </div>
+      ))}
+    </section>
+  ))}
+</div>
+<style>
+  .records { padding-bottom: 2rem; }
+  .publications .work-title { font-size: clamp(1.125rem, 1.6vw, 1.5rem); }
+  .figure-thumb { aspect-ratio: 16 / 9; position: relative; background: color-mix(in srgb, var(--text) 6%, var(--paper)); }
+  .work-row { position: relative; }
+  .work-row a::after { content: ''; position: absolute; inset: 0; }
+  .figure-thumb :is(img, iframe) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; border: 0; }
+  .figure-thumb iframe { z-index: 1; }
+</style>

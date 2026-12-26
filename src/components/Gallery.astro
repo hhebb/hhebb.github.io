@@ -1,0 +1,167 @@
+---
+import { youtubeEmbed, type Media } from '../media';
+import Certificate from './Certificate.astro';
+interface Props {
+  items: Media[];
+  title: string;
+  layout: 'project' | 'paper' | 'event' | 'award';
+  wideFirst?: boolean;
+}
+const { items, title, layout, wideFirst = false } = Astro.props;
+const album = layout === 'event';
+const thumbnail = layout === 'award';
+const grid = layout === 'project' || layout === 'paper';
+const sliding = !grid && items.length > 1;
+
+// Keep the selected rectangle centered in the 16:9 event frame at any screen size.
+function cropStyle([left, top, width, height, sourceWidth]: NonNullable<Extract<Media, {kind: 'image'}>['crop']>) {
+  const scale = Math.min(100 / width, 56.25 / height);
+  return {
+    width: scale * width + '%',
+    aspectRatio: width + '/' + height,
+    '--photo-width': 100 * sourceWidth / width + '%',
+    '--left': -100 * left / width + '%',
+    '--top': -100 * top / height + '%',
+  };
+}
+---
+<div class:list={['gallery', { album, thumbnail }]} role="group" aria-label={title}>
+  <div class={grid ? 'media-grid' : 'strip'} tabindex={sliding ? 0 : undefined}>
+    {items.map((item, index) => (
+      <figure class:list={{ wide: layout === 'paper' || (grid && (item.kind !== 'image' || (wideFirst && index === 0))) }}>
+        {item.kind === 'image' && (thumbnail
+          ? <button class="zoom" type="button" aria-label={'Enlarge ' + item.alt}><Certificate src={item.src} alt={item.alt}/></button>
+          : item.src.includes('/awards/') ? <Certificate src={item.src} alt={item.alt}/>
+          : album && item.crop ? (
+            <div class="crop" style={cropStyle(item.crop)}>
+              <img loading="lazy" src={item.src} alt={item.alt}/>
+            </div>
+          )
+          : <img loading="lazy" src={item.src} alt={item.alt}/>)}
+        {item.kind === 'video' && (
+          <video controls playsinline preload="none" poster={item.poster} src={item.src} aria-label={item.caption || title}>
+            {item.subtitles && <track default kind="captions" src={item.subtitles} srclang="en"/>}
+          </video>
+        )}
+        {item.kind === 'youtube' && (
+          <iframe src={youtubeEmbed(item.src)} title={item.caption || title} loading="lazy"
+            allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
+        )}
+        {!album && !thumbnail && item.caption && <figcaption>{item.caption}</figcaption>}
+      </figure>
+    ))}
+  </div>
+  {sliding && <div class="controls" hidden>
+    <button type="button" aria-label="Previous slide"></button>
+    <output>1 / {items.length}</output>
+    <button type="button" aria-label="Next slide"></button>
+  </div>}
+  {thumbnail && <dialog aria-label={title}>
+    <form method="dialog"><button aria-label="Close">×</button></form>
+    <div class="enlarged"></div>
+  </dialog>}
+</div>
+<script>
+  for (const gallery of document.querySelectorAll<HTMLElement>('.gallery')) {
+    const dialog = gallery.querySelector('dialog');
+    if (dialog) {
+      gallery.querySelectorAll<HTMLButtonElement>('.zoom').forEach(button => {
+        button.onclick = () => {
+          dialog.querySelector('.enlarged')!.replaceChildren(button.firstElementChild!.cloneNode(true));
+          dialog.querySelector('img')!.loading = 'eager';
+          dialog.showModal();
+        };
+      });
+      dialog.onclick = event => { if (event.target === dialog) dialog.close(); };
+    }
+    const controls = gallery.querySelector<HTMLElement>('.controls');
+    if (!controls) continue;
+    controls.hidden = false;
+    const strip = gallery.querySelector<HTMLElement>('.strip')!;
+    const count = strip.children.length;
+    const current = () => Math.max(0, Math.min(count - 1, Math.round(strip.scrollLeft / strip.clientWidth)));
+    controls.querySelectorAll('button').forEach((button, i) => {
+      button.onclick = () => {
+        const next = (current() + (i ? 1 : -1) + count) % count;
+        strip.scrollLeft = next * strip.clientWidth;
+      };
+    });
+    let active = current();
+    strip.onscroll = () => {
+      const index = current();
+      if (index === active) return;
+      const player = strip.children[active]?.querySelector('iframe');
+      if (player) player.src = player.src;
+      active = index;
+      const output = controls.querySelector('output')!;
+      const label = (index + 1) + ' / ' + count;
+      if (output.value !== label) output.value = label;
+      strip.querySelectorAll('video').forEach(video => {
+        if (!strip.children[index]?.contains(video)) video.pause();
+      });
+    };
+  }
+</script>
+<style>
+  .gallery { --ratio: 16/9; position: relative; min-width: 0; }
+  .media-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem 1rem;
+    margin-top: var(--story-gap);
+  }
+  .media-grid .wide { grid-column: 1 / -1; }
+  .media-grid img { aspect-ratio: auto; height: auto; }
+  @media (min-width: 641px) {
+    .media-grid:not(:has(.wide)) figure:last-child:nth-child(odd) {
+      grid-column: 1 / -1; width: calc(50% - .5rem); justify-self: center;
+    }
+  }
+  @media (max-width: 640px) {
+    .media-grid { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  }
+  .strip { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: thin; }
+  @media (prefers-reduced-motion: no-preference) {
+    .strip { scroll-behavior: smooth; }
+  }
+  .gallery:has(.controls:not([hidden])) .strip { scrollbar-width: none; }
+  figure { margin: 0; flex: 0 0 100%; min-width: 0; scroll-snap-align: start; }
+  img, video, iframe { display: block; width: 100%; aspect-ratio: var(--ratio); object-fit: contain; background: #232321; border: 0; }
+  .album :is(img, video) { background: color-mix(in srgb, var(--paper) 94%, var(--text)); }
+  .album figure { background: color-mix(in srgb, var(--paper) 94%, var(--text)); }
+  .crop { position: relative; margin-inline: auto; overflow: hidden; }
+  .crop img {
+    position: absolute; top: var(--top); left: var(--left); width: var(--photo-width);
+    max-width: none; height: auto; aspect-ratio: auto;
+  }
+  .album img[src$="/events/kcgs-2024/badge.jpg"], .album img[src$="/events/kcgs-2025/badge.jpg"] {
+    margin-inline: auto; object-fit: cover;
+  }
+  .album img[src$="/events/kcgs-2024/badge.jpg"] { width: 51.71%; aspect-ratio: 524/570; object-position: 50% 74%; }
+  .album img[src$="/events/kcgs-2025/badge.jpg"] { width: 40.49%; aspect-ratio: 524/728; object-position: 50% 61%; }
+  figcaption { color: var(--muted); margin-top: .6rem; font-size: .85rem; line-height: 1.5; }
+  .controls:not([hidden]) {
+    position: absolute; inset: 0 0 auto; width: 100%; aspect-ratio: var(--ratio);
+    display: flex; justify-content: space-between; align-items: center; pointer-events: none;
+  }
+  output { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  button { cursor: pointer; background: transparent; border: 0; color: inherit; font-size: 18px; width: 36px; height: 40px; }
+  button:hover { color: var(--accent); }
+  .thumbnail .zoom { display: block; width: 100%; height: auto; padding: 0; cursor: zoom-in; }
+  .thumbnail .zoom { background: color-mix(in srgb, var(--paper) 92%, var(--text)); }
+  .controls button {
+    display: grid; place-items: center; width: 44px; height: 48px; padding: 0;
+    pointer-events: auto; color: white; border-radius: 4px;
+  }
+  .controls button::before, .controls button::after { content: ''; grid-area: 1/1; }
+  .controls button::before { width: 30px; height: 30px; border-radius: 50%; background: #10141899; }
+  .controls button::after {
+    width: 9px; height: 9px; border: solid currentColor; border-width: 2px 2px 0 0;
+    transform: translateX(2px) rotate(-135deg);
+  }
+  .controls button:last-child::after { transform: translateX(-2px) rotate(45deg); }
+  .controls button:is(:hover,:focus-visible)::before { background: #101418e6; }
+  dialog { padding: 0; border: 0; background: var(--paper); color: var(--text); }
+  dialog::backdrop { background: #000b; }
+  dialog form { text-align: right; }
+</style>

@@ -1,0 +1,78 @@
+---
+import '@fontsource-variable/manrope';
+import '../style.css';
+import '../themes/dot-wave.css';
+import '../themes/pixel.css';
+import '../themes/plain.css';
+import '../themes/trace.css';
+import { base, topics, type Topic } from '../navigation';
+import { name, role, profileLinks } from '../profile';
+
+interface Props { current?: Topic; pageTitle?: string; description?: string }
+const { current, pageTitle, description } = Astro.props;
+const title = pageTitle ?? topics.find(page => page.slug === current)?.title;
+const pages = [{ slug: '', title: 'Home' }, ...topics];
+---
+<!doctype html>
+<html lang="en" data-theme="nasa">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="theme-color" content="#faf3e9"/>
+  <script is:inline>
+    try {
+      const stored = localStorage.getItem('portfolio-theme-v2');
+      const saved = stored === 'plane' ? 'plain' : stored;
+      if (['pixel', 'tile', 'wave', 'plain', 'trace'].includes(saved)) document.documentElement.dataset.theme = saved;
+      if (document.documentElement.dataset.theme !== 'nasa') {
+        document.querySelector('meta[name="theme-color"]').content =
+          saved === 'trace' ? '#101113' : saved === 'plain' ? '#121212' : '#070912';
+      }
+    } catch {}
+  </script>
+  <title>{title ? title + ' — ' + name : name + ' — ' + role}</title>
+  <meta name="description" content={description ?? name + ' works on reinforcement learning for humanoid control and teleoperation.'}/>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <div class="insignia" aria-hidden="true">
+        <svg viewBox="0 0 48 198" fill="currentColor">
+          <path d="M2 1h44v16H2zm-1 25h46v7a23 23 0 0 1-46 0zm0 63 46-28v56zm0 68v-9a23 23 0 0 1 46 0v9z"/>
+          <path fill="#e7873e" d="M1 166h46v8a23 23 0 0 1-46 0z"/>
+        </svg>
+      </div>
+      <label class="theme">
+        <i aria-hidden="true"></i>
+        <select aria-label="Theme" id="theme">
+          <option value="nasa">Retro NASA</option>
+          <option value="wave">Dot Wave</option>
+          <option value="tile">Tile Wave</option>
+          <option value="pixel">Pixel Type</option>
+          <option value="plain">Plain</option>
+          <option value="trace">Trace</option>
+        </select>
+      </label>
+      <nav aria-label="Main">
+        {pages.map(page => (
+          <a href={base + (page.slug ? page.slug + '/' : '')}
+            aria-current={page.slug === (current ?? '') ? 'page' : undefined}>{page.title}</a>
+        ))}
+      </nav>
+      <a class="external profile" href={profileLinks.LinkedIn}>LinkedIn</a>
+    </div>
+  </header>
+  <main><slot /></main>
+  <script>
+    const theme = document.querySelector<HTMLSelectElement>('#theme')!;
+    const root = document.documentElement;
+    theme.value = root.dataset.theme!;
+    theme.addEventListener('change', () => {
+      root.dataset.theme = theme.value;
+      document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')!.content =
+        getComputedStyle(root).getPropertyValue('--paper').trim();
+      try { localStorage.setItem('portfolio-theme-v2', theme.value); } catch {}
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<div class="trace-plot" aria-hidden="true"></div>
+
+<script>
+  const strip = document.querySelector<HTMLElement>('.trace-plot')!;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+
+  function highlight(event: PointerEvent) {
+    if (reduced.matches) return;
+    strip.style.setProperty('--spot', event.offsetX + 'px ' + event.offsetY + 'px');
+    strip.classList.add('active');
+  }
+
+  function reset() {
+    strip.classList.remove('active');
+  }
+
+  strip.addEventListener('pointerdown', highlight);
+  strip.addEventListener('pointermove', highlight);
+  strip.addEventListener('pointerleave', reset);
+  strip.addEventListener('pointercancel', reset);
+  strip.addEventListener('pointerup', event => {
+    if (event.pointerType !== 'mouse') reset();
+  });
+  reduced.addEventListener('change', reset);
+</script>
+
+<style>
+  .trace-plot {
+    position: absolute;
+    inset: 0;
+    touch-action: pan-y pinch-zoom;
+  }
+  .trace-plot::before,
+  .trace-plot::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    mask: radial-gradient(circle, black .85px, transparent 1.25px) center / 14px 14px;
+  }
+  .trace-plot::before {
+    background: linear-gradient(100deg, #ffffff12, #bbefdf26);
+  }
+  .trace-plot::after {
+    background: radial-gradient(circle 118px at var(--spot, center), var(--accent), transparent);
+    opacity: 0;
+    transition: opacity .35s ease-out;
+  }
+  .trace-plot.active::after { opacity: 1; transition-duration: .08s; }
+  @media (prefers-reduced-motion: reduce) {
+    .trace-plot::after { display: none; }
+  }
+</style>

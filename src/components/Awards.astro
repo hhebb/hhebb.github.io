@@ -1,0 +1,23 @@
+---
+import { awards } from '../awards';
+import Gallery from './Gallery.astro';
+import Thumbnail from './Thumbnail.astro';
+---
+<div class="records awards">
+  {awards.map(({ title, institution, year, media }, index) => (
+    <div class="work-row award">
+      {media.length > 0
+        ? <Gallery items={media} title={title} layout="award" />
+        : <Thumbnail slug="awards" variant={index} />}
+      <div>
+        <p class="venue">{institution}</p>
+        <h2 class="work-title">{title}</h2>
+        <time datetime={String(year)}>{year}</time>
+      </div>
+    </div>
+  ))}
+</div>
+<style>
+  .awards { padding-bottom: 2rem; }
+  .award time { color: var(--muted); font: .83rem/1.4 ui-monospace, monospace; }
+</style>

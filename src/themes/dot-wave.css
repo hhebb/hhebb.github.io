@@ -1,0 +1,55 @@
+﻿:root:is([data-theme="wave"], [data-theme="tile"], [data-theme="pixel"]) {
+  color-scheme: dark;
+  --paper: #070912;
+  --text: #f5f6ff;
+  --muted: #bbc6db;
+  --accent: #83f5ff;
+  --rule: #283043;
+}
+:is([data-theme="wave"], [data-theme="tile"], [data-theme="pixel"]) body::after,
+:is([data-theme="wave"], [data-theme="tile"], [data-theme="pixel"]) .insignia,
+:is([data-theme="wave"], [data-theme="tile"], [data-theme="pixel"]) .orbit { display: none; }
+:is([data-theme="wave"], [data-theme="tile"], [data-theme="pixel"]) .theme i {
+  box-shadow: 8px 0 #80b9ff, 0 8px #ff7960, 8px 8px #ffc958;
+}
+:is([data-theme="wave"], [data-theme="tile"], [data-theme="pixel"]) #wave {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+:is([data-theme="wave"], [data-theme="tile"], [data-theme="pixel"]) .bio { padding-block: 5rem; }
+:is([data-theme="wave"], [data-theme="tile"], [data-theme="pixel"]) h1 { font-weight: 665; }
+:is([data-theme="wave"], [data-theme="tile"], [data-theme="pixel"]) h1 .plain span { color: #ff7858; }
+:is([data-theme="wave"], [data-theme="tile"], [data-theme="pixel"]) .poster img { filter: none; }
+:is([data-theme="wave"], [data-theme="tile"], [data-theme="pixel"]) .poster:hover .play { color: var(--paper); }
+:is([data-theme="wave"], [data-theme="tile"], [data-theme="pixel"]) ::selection { background: #254e80; }
+@media (max-width: 760px) {
+  :is([data-theme="wave"], [data-theme="tile"], [data-theme="pixel"]) .wrap { width: 89%; margin-inline: auto; }
+  :is([data-theme="wave"], [data-theme="tile"], [data-theme="pixel"]) .cover { padding-bottom: 0; }
+  :is([data-theme="wave"], [data-theme="tile"], [data-theme="pixel"]) .bio { padding-block: 2.5rem clamp(200px, 52vw, 275px); }
+}
+
+
+[data-theme="pixel"] .cover { min-height: 0; grid-template-columns: minmax(0, 1fr); }
+[data-theme="pixel"] #wave[data-ready] {
+  position: relative;
+  min-width: 0;
+  height: auto;
+  width: 100%;
+}
+@media (forced-colors: none) {
+  [data-theme="pixel"] .cover:has(#wave[data-ready]) .bio {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    padding: 0;
+    clip-path: inset(50%);
+  }
+}
+@media (forced-colors: active) {
+  [data-theme="pixel"] #wave { display: none; }
+}

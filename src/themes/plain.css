@@ -1,0 +1,31 @@
+:root[data-theme="plain"] {
+  color-scheme: dark;
+  --paper: #121212;
+  --text: #ededed;
+  --muted: #b5b5b5;
+  --accent: #fff;
+  --rule: #383838;
+  font-family: system-ui, sans-serif;
+  scroll-behavior: auto;
+
+  & ::selection { background: #505050; color: white; }
+  & body::after, & .insignia, & .orbit, & .theme i, & .theme::after,
+  & section > h2::after, & .external::after, & .section-name span { display: none; }
+  & .wrap { width: min(100% - 2.5rem, 1040px); margin-inline: auto; }
+  & .theme select { appearance: auto; padding: .6rem 0; }
+  & .cover { min-height: 0; padding: 0; }
+  & .bio, & .masthead { padding: 3rem 0; margin-block: 0; border: 0; }
+  & h1 { font-size: clamp(2rem, 4vw, 3rem); letter-spacing: normal; }
+  & h1 span { color: inherit; }
+  & .role { font-size: 1.15rem; letter-spacing: normal; }
+  & .intro { max-width: none; font-size: 1rem; }
+  & .venue { font: inherit; letter-spacing: normal; color: var(--muted); text-transform: none; }
+  & h2, & h3 { letter-spacing: normal; font-size: 1.35rem; }
+  & section > h2 { font-size: 1.55rem; }
+  & .category { padding-bottom: 3rem; }
+  & .poster { border-radius: 0; }
+  & .poster img { filter: none; }
+  & .poster:hover .play { color: var(--paper); }
+  & a, & .play { transition: none; }
+  & a:hover { text-decoration: underline; }
+}

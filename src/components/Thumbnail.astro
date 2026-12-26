@@ -1,0 +1,79 @@
+---
+import type { Media } from '../media';
+import Certificate from './Certificate.astro';
+interface Props { slug: string; media?: Media; variant?: number }
+const { slug, media, variant = 0 } = Astro.props;
+const petals = [32, 16, 24][variant % 3];
+const photo = media?.kind === 'image' ? media.src : media?.poster;
+const sequence = (n: number) => Array.from({length:n}, (_,i) => i);
+---
+<div class="thumb" class:list={{ certificate: slug === 'awards' }} aria-hidden="true">
+  {photo && slug === 'awards' ? <Certificate src={photo} alt="" /> : photo ? <img class:list={{portrait: slug === 'humanoid-competition' || slug === 'events'}} src={photo} alt="" loading="lazy"/> : (
+    <svg viewBox="0 0 320 180" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+      <g opacity=".12" stroke-width="1">
+        {sequence(12).map(i => <path d={`M${i*28+6} 0v180`}/>)}
+        {sequence(7).map(i => <path d={`M0 ${i*28+6}h320`}/>)}
+      </g>
+      {slug === 'awards' && <g transform="translate(160 90)" stroke-width="1.3">
+        {sequence(petals).map(i => (
+          <ellipse class:list={{tone: i % 2 === 0}} rx={variant ? 77 : 109} ry={variant ? 14 + petals : 40} transform={`rotate(${i*180/petals})`} opacity=".7" />
+        ))}
+        <circle r="30" stroke-width="1" />
+        <path class="tone" fill="currentColor" d="M0-20Q2-2 20 0Q2 2 0 20Q-2 2-20 0Q-2-2 0-20Z"/>
+      </g>}
+      {slug === 'fbt' && <>
+        {[-1,1].map(side => <g transform={`translate(${160+side*77} 85)`} class:list={{tone:side===1}}>
+          <circle cy="-47" r="12"/><path d="M0 -31V21M-16 -26H16L44 -3 53 -29M-16 -26L-40 -8 -47 14M-13 19H13L30 41 29 65M-13 19L-23 43 -34 63"/>
+          <circle cx="44" cy="-3" r="4"/><circle cx="30" cy="41" r="4"/>
+        </g>)}
+        <path d="M146 90h32l-9 -9m9 9-9 9" stroke-dasharray="2 5"/>
+      </>}
+      {slug === 'motion-control' && <>
+        {sequence(5).map(i => <g transform={`translate(${84+i*36},94) rotate(${i*5})`} opacity={.16+i*.21}>
+          <circle cy="-57" r="10"/><path d="M0 -44V0L-18 58M-24 -10L0 -38 30 -30"/>
+          <path d="M0 0L25 22 42 51" transform={`rotate(${-23*i})`} class="tone"/>
+        </g>)}
+      </>}
+      {slug === 'motion-editor' && <>
+        <path d="M35 130C83 130 77 43 130 43S197 115 232 90L284 48"/>
+        <path d="M68 43H187M202 111L267 65" stroke-width="1.5" stroke-dasharray="4 4"/>
+        {[[35,130],[130,43],[232,90],[284,48]].map(([x,y]) => <rect x={x-6} y={y-6} width="12" height="12" fill="var(--ink)" transform={`rotate(45 ${x} ${y})`}/>)}
+        <g class="cursor tone"><path d="M165 20v140M159 20h12l-6 8Z"/><circle cx="165" cy="55" r="5" fill="currentColor"/></g>
+      </>}
+      {slug === 'torque-analyzer' && <>
+        <path d="M25 90h270" opacity=".4" stroke-dasharray="2 6"/>
+        {[0,1,2].map(j=><polyline class:list={{tone:j===2}} opacity={.4+j*.3} points={sequence(271).map(i=>[25+i,90+(9+52*Math.exp(-(((i-128)/55)**2)))*Math.sin(i/14+j*1.7)]).join(' ')}/>)}
+      </>}
+      {slug === 'physics2d' && <>
+        <path d="M32 149H288M54 149L130 77L176 149Z"/>
+        {sequence(6).map(i=><circle class="tone" cx={77+39*i} cy={119-49*i+10*i*i} r="14" opacity={.16+i*.16}/>)}
+        <rect x="202" y="103" width="46" height="46" transform="rotate(12 248 149)"/>
+      </>}
+      {slug === 'starcraft-rl' && <>
+        <path d="M41 37H138V68H184V25H263V61H280V141H192V118H117V152H41Z" opacity=".5"/>
+        <path class="tone" d="M66 125L93 85H164L224 58" stroke-dasharray="3 7"/>
+        {[[66,125],[93,85],[164,85],[224,58]].map(([x,y])=><circle cx={x} cy={y} r="7" fill="var(--ink)"/>)}
+        <circle class="tone" cx="224" cy="58" r="21"/>
+      </>}
+      {slug === 'humanoid-competition' && <>
+        <path d="M35 151L99 29H221L285 151ZM65 91H126V112H55M238 61H178V76H246"/>
+        <path class="tone" d="M160 150L190 115L138 80L160 37" stroke-dasharray="4 8"/>
+      </>}
+    </svg>
+  )}
+</div>
+<style>
+  .thumb { --ink: #192326; background: var(--ink); color: #e1e7df; overflow: hidden; aspect-ratio: 16/9; }
+  .tone { color: #7ae3c4; }
+  :global([data-theme="nasa"]) .thumb { --ink: #302d29; color: #f2dfbf; }
+  :global([data-theme="nasa"]) .tone { color: #f0904c; }
+  :global([data-theme="plain"]) .thumb { --ink: #222; color: #bbb; }
+  :global([data-theme="plain"]) .tone { color: white; }
+  img, svg { display: block; width: 100%; height: 100%; object-fit: cover; }
+  img.portrait { object-fit: contain; }
+  .certificate { display: grid; align-items: center; grid-template-columns: minmax(0, 1fr); }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html:not([data-theme="plain"]) a:is(:hover,:focus-visible)) .thumb:not(.certificate) > * { transform: scale(1.045); }
+    .thumb > * { transition: transform .3s ease; }
+  }
+</style>

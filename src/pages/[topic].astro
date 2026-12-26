@@ -1,0 +1,31 @@
+---
+import Page from '../components/Page.astro';
+import Events from '../components/Events.astro';
+import Awards from '../components/Awards.astro';
+import { base, topics, type Topic } from '../navigation';
+import Research from '../components/Research.astro';
+import Projects from '../components/Projects.astro';
+import { name } from '../profile';
+
+export function getStaticPaths() {
+  return topics.map(({slug, title}) => ({
+    params: { topic: slug },
+    props: { slug, title },
+  }));
+}
+
+interface Props { slug: Topic; title: string }
+const { slug, title } = Astro.props;
+---
+<Page current={slug}>
+  <div class="wrap topic category">
+    <div class="masthead">
+      <a class="venue" href={base}>{name}</a>
+      <h1>{title}<span>.</span></h1>
+    </div>
+    {slug === 'publications' && <Research />}
+    {slug === 'awards' && <Awards />}
+    {slug === 'projects' && <Projects />}
+    {slug === 'events' && <Events />}
+  </div>
+</Page>

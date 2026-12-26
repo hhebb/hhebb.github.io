@@ -1,0 +1,28 @@
+﻿<svg class="orbit" viewBox="0 0 800 600" aria-hidden="true">
+  <defs>
+    <pattern id="hatch" width="11" height="11" patternUnits="userSpaceOnUse">
+      <path d="M0 11 11 0" stroke="#726b60" stroke-width=".8" opacity=".44"/>
+    </pattern>
+    <linearGradient id="sun" x2=".3" y2="1">
+      <stop stop-color="#f49b50" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#e97421" stop-opacity=".94"/>
+    </linearGradient>
+  </defs>
+  <path d="M370 600 754 0H800V600Z" fill="url(#hatch)"/>
+  <g fill="none" stroke="#e67c32" stroke-width="1.15">
+    <path d="M370 600 754 0"/>
+    <circle cx="498" cy="721" r="478"/>
+    <path d="M450 475Q565 134 817 99"/>
+  </g>
+  <g fill="none" stroke="#625e56" opacity=".6">
+    <circle cx="376" cy="693" r="283"/>
+    { [211,191,175,161,148,137,126,116,107,99,92,86].map(r => (
+      <circle cx="376" cy="693" r={r} opacity=".77"/>
+    ))}
+    {Array.from({length:23}, (_,i) => (
+      <path d="M376 398v-14" transform={`rotate(${(i-11)*5.5} 376 693)`}/>
+    ))}
+  </g>
+  <circle cx="569" cy="289" r="91" fill="url(#sun)"/>
+  <image href="./themes/retro-nasa/shuttle.png" x="460" y="162" width="213" height="217" transform="rotate(-4 569 289)"/>
+</svg>
