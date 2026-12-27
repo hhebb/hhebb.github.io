@@ -1,4 +1,7 @@
-﻿<svg class="orbit" viewBox="0 0 800 600" aria-hidden="true">
+---
+import shuttle from '../themes/retro-nasa/shuttle.png?url';
+---
+<svg class="orbit" viewBox="0 0 800 600" aria-hidden="true">
   <defs>
     <pattern id="hatch" width="11" height="11" patternUnits="userSpaceOnUse">
       <path d="M0 11 11 0" stroke="#726b60" stroke-width=".8" opacity=".44"/>
@@ -24,5 +27,5 @@
     ))}
   </g>
   <circle cx="569" cy="289" r="91" fill="url(#sun)"/>
-  <image href="./themes/retro-nasa/shuttle.png" x="460" y="162" width="213" height="217" transform="rotate(-4 569 289)"/>
+  <image href={shuttle} x="460" y="162" width="213" height="217" transform="rotate(-4 569 289)"/>
 </svg>

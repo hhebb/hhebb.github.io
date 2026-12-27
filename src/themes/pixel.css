@@ -1,6 +1,6 @@
 @font-face {
   font-family: 'Minsu Matrix';
-  src: url('/themes/pixel/matrix.otf') format('opentype');
+  src: url('./pixel/matrix.otf') format('opentype');
   font-display: swap;
 }
 
@@ -15,7 +15,7 @@
   }
   [data-theme="pixel"] body {
     min-height: 100svh;
-    --tile: url('/themes/pixel/cell.svg');
+    --tile: url('./pixel/cell.svg');
     background: var(--tile) 0 0 / var(--cell, 6px) var(--cell, 6px);
   }
   [data-theme="pixel"] .wrap {

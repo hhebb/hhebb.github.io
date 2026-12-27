@@ -59,15 +59,11 @@ const sequence = (n: number) => Array.from({length:n}, (_,i) => i);
 <style>
   .thumb { --ink: #192326; background: var(--ink); color: #e1e7df; overflow: hidden; aspect-ratio: 16/9; }
   .tone { color: #7ae3c4; }
-  :global([data-theme="nasa"]) .thumb { --ink: #302d29; color: #f2dfbf; }
-  :global([data-theme="nasa"]) .tone { color: #f0904c; }
-  :global([data-theme="plain"]) .thumb { --ink: #222; color: #bbb; }
-  :global([data-theme="plain"]) .tone { color: white; }
   img, svg { display: block; width: 100%; height: 100%; object-fit: cover; }
   img.portrait { object-fit: contain; }
   .certificate { display: grid; align-items: center; grid-template-columns: minmax(0, 1fr); }
   @media (prefers-reduced-motion: no-preference) {
-    :global(html:not([data-theme="plain"]) a:is(:hover,:focus-visible)) .thumb:not(.certificate) > * { transform: scale(1.045); }
+    :global(a:is(:hover,:focus-visible)) .thumb:not(.certificate) > * { transform: scale(1.045); }
     .thumb > * { transition: transform .3s ease; }
   }
 </style>

@@ -1,6 +1,5 @@
 ---
 import Page from '../components/Page.astro';
-import Orbit from '../components/Orbit.astro';
 import Trace from '../components/Trace.astro';
 import Thumbnail from '../components/Thumbnail.astro';
 import { previews } from '../previews';
@@ -10,9 +9,7 @@ import { name, role, subtitles, profileLinks } from '../profile';
 ---
 <Page>
   <section id="about" class="cover" aria-labelledby="name">
-    <Orbit />
     <Trace />
-    <canvas id="wave" aria-hidden="true"></canvas>
     <div class="wrap bio">
       <h1 id="name">
         <span class="plain">{name}<span>.</span></span>
@@ -55,7 +52,3 @@ import { name, role, subtitles, profileLinks } from '../profile';
     </div>
   </section>
 </Page>
-<script>
-  import { mountWave } from '../themes/wave';
-  mountWave(document.querySelector<HTMLCanvasElement>('#wave')!);
-</script>
