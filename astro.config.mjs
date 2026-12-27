@@ -13,6 +13,8 @@ function developmentHost() {
 }
 
 export default {
+  site: 'https://hhebb.github.io',
+  base: '/',
   devToolbar: { enabled: false },
   server: { host: process.env.npm_lifecycle_event === 'dev' ? developmentHost() : 'localhost' },
 };
