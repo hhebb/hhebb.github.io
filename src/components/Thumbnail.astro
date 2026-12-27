@@ -34,12 +34,6 @@ const sequence = (n: number) => Array.from({length:n}, (_,i) => i);
           <path d="M0 0L25 22 42 51" transform={`rotate(${-23*i})`} class="tone"/>
         </g>)}
       </>}
-      {slug === 'motion-editor' && <>
-        <path d="M35 130C83 130 77 43 130 43S197 115 232 90L284 48"/>
-        <path d="M68 43H187M202 111L267 65" stroke-width="1.5" stroke-dasharray="4 4"/>
-        {[[35,130],[130,43],[232,90],[284,48]].map(([x,y]) => <rect x={x-6} y={y-6} width="12" height="12" fill="var(--ink)" transform={`rotate(45 ${x} ${y})`}/>)}
-        <g class="cursor tone"><path d="M165 20v140M159 20h12l-6 8Z"/><circle cx="165" cy="55" r="5" fill="currentColor"/></g>
-      </>}
       {slug === 'torque-analyzer' && <>
         <path d="M25 90h270" opacity=".4" stroke-dasharray="2 6"/>
         {[0,1,2].map(j=><polyline class:list={{tone:j===2}} opacity={.4+j*.3} points={sequence(271).map(i=>[25+i,90+(9+52*Math.exp(-(((i-128)/55)**2)))*Math.sin(i/14+j*1.7)]).join(' ')}/>)}

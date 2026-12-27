@@ -74,12 +74,18 @@ export const projects: Project[] = [
   },
   {
     slug: 'motion-editor',
+    thumbnail: { kind: 'image', src: base + 'projects/motion-editor/pose.gif', alt: 'A crouching humanoid with 3D pose controls in the motion editor', caption: '' },
     title: 'Motion Editor',
     kind: 'Tool',
-    summary: 'Editing, playing, making humanoid motion clips tool.',
+    summary: 'A 3D editor for adjusting humanoid poses and previewing motion clips.',
     paragraphs: [
-      'I built this editor to prepare motion capture clips for use as reference motions. It lets me work on the movement itself before testing how the robot follows it.',
-      'For a kick, the relevant sequence starts before the foot leaves the floor and ends after it lands. Keeping the weight shift and recovery in the clip gives the controller a complete movement to follow.',
+      'I built this editor to prepare motion capture clips for humanoid control. I can adjust a pose with inverse kinematics, interpolate between frames, and replay the result on a 3D robot model before testing it on hardware.',
+    ],
+    media: [
+      { kind: 'video', src: base + 'projects/motion-editor/jump.mp4', poster: base + 'projects/motion-editor/jump.jpg', caption: 'Jump playback from crouch to landing' },
+      { kind: 'video', src: base + 'projects/motion-editor/pose.mp4', poster: base + 'projects/motion-editor/pose.jpg', caption: 'Adjusting the torso and feet in a crouched pose' },
+      { kind: 'video', src: base + 'projects/motion-editor/playback.mp4', poster: base + 'projects/motion-editor/playback.jpg', caption: 'Reviewing individual frames of a motion clip' },
+      { kind: 'video', src: base + 'projects/motion-editor/walk.mp4', poster: base + 'projects/motion-editor/walk.jpg', caption: 'Walking sequence with foot contact markers' },
     ],
   },
   {
