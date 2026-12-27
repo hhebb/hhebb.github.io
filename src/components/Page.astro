@@ -9,11 +9,23 @@ interface Props { current?: Topic; pageTitle?: string; description?: string }
 const { current, pageTitle, description } = Astro.props;
 const title = pageTitle ?? topics.find(page => page.slug === current)?.title;
 const pages = [{ slug: '', title: 'Home' }, ...topics];
+const measurementId = 'G-MWFVSP0GQH';
 ---
 <!doctype html>
 <html lang="en" data-theme="trace">
 <head>
   <meta charset="utf-8"/>
+  {import.meta.env.PROD && (
+    <>
+      <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${measurementId}`}></script>
+      <script define:vars={{ measurementId }}>
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { window.dataLayer.push(arguments); };
+        window.gtag('js', new Date());
+        window.gtag('config', measurementId);
+      </script>
+    </>
+  )}
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="theme-color" content="#101113"/>
   <title>{title ? title + ' — ' + name : name + ' — ' + role}</title>
