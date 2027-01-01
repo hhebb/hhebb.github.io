@@ -39,7 +39,8 @@ function cropStyle([left, top, width, height, sourceWidth]: NonNullable<Extract<
           )
           : <img loading="lazy" src={item.src} alt={item.alt}/>)}
         {item.kind === 'video' && (
-          <video controls playsinline preload="none" poster={item.poster} src={item.src} aria-label={item.caption || title}>
+          <video controls playsinline preload="none" poster={item.poster} src={item.src}
+            style={{ aspectRatio: item.aspectRatio }} aria-label={item.caption || title}>
             {item.subtitles && <track default kind="captions" src={item.subtitles} srclang="en"/>}
           </video>
         )}

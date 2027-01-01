@@ -1,7 +1,7 @@
 export type Media = { caption: string } & (
   | { kind: 'image'; src: string; alt: string; crop?: [left: number, top: number, width: number, height: number, sourceWidth: number] }
   | { kind: 'youtube'; src: string; poster?: string }
-  | { kind: 'video'; src: string; poster?: string; subtitles?: string }
+  | { kind: 'video'; src: string; poster?: string; subtitles?: string; aspectRatio?: string }
 );
 
 export function youtubeEmbed(src: string, preview = false) {

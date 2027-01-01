@@ -17,7 +17,7 @@ interface Project {
 export const gmtDemo = {
   kind: 'youtube',
   src: 'https://youtu.be/zwe2TbnR3iY',
-  caption: 'Official released video. Train & operated by me',
+  caption: 'Official release video',
 } satisfies Media;
 
 export const projects: Project[] = [
@@ -29,27 +29,34 @@ export const projects: Project[] = [
     period: 'Sep 2026 · Public demo',
     summary: 'General Motion Tracker, Full Body Teleoperation with collected in-house motion datas',
     paragraphs: [
-      '',
+      'I trained the GMT policies and operated IGRIS-C for videos.',
     ],
     media: [
       gmtDemo,
       {
         kind: 'youtube',
         src: 'https://youtu.be/hxxPcG8JLSI?si=iPwH6eaBeUU04Hmk',
-        caption: '2026 Chrismas video. Operated by me',
+        caption: 'Christmas 2026',
       },
       {
         kind: 'youtube',
         src: 'https://youtu.be/sXCOtbXCFE8?si=lGhDNM_Tizvxi_id',
-        caption: 'IGRIS-MAX release video. Train & Operated by me',
+        caption: 'IGRIS-MAX release video',
       },
       {
         kind: 'video',
         src: base + 'projects/fbt/walk.mp4',
         poster: base + 'projects/fbt/walk.jpg',
-        caption: 'Operated by me',
+        caption: 'Walking alongside',
       },
-      { kind: 'video', src: base + 'projects/fbt/teleoperation.mp4', poster: base + 'projects/fbt/teleoperation.jpg', caption: 'Operated by me' },
+      { kind: 'video', src: base + 'projects/fbt/teleoperation.mp4', poster: base + 'projects/fbt/teleoperation.jpg', caption: 'Full-body teleoperation' },
+      {
+        kind: 'video',
+        src: base + 'projects/fbt/kneeling.mp4',
+        poster: base + 'projects/fbt/kneeling.jpg',
+        aspectRatio: '720 / 780',
+        caption: 'Kneeling and standing back up',
+      },
     ],
   },
   {
@@ -60,16 +67,16 @@ export const projects: Project[] = [
     period: 'May 2026 · Demo',
     summary: 'Single Motion Clip Tracking Policy',
     paragraphs: [
-      '',
+      'I trained IGRIS-C to track single clip motions',
     ],
     media: [
       {
         kind: 'video',
         src: base + 'projects/motion-control/punch.mp4',
         poster: base + 'projects/motion-control/punch.jpg',
-        caption: 'Punch motion',
+        caption: 'Punch',
       },
-      { kind: 'video', src: base + 'projects/motion-control/kick.mp4', poster: base + 'projects/motion-control/kick.jpg', caption: 'Kick motion' },
+      { kind: 'video', src: base + 'projects/motion-control/kick.mp4', poster: base + 'projects/motion-control/kick.jpg', caption: 'Kick' },
     ],
   },
   {
@@ -79,7 +86,7 @@ export const projects: Project[] = [
     kind: 'Tool',
     summary: 'A 3D editor for adjusting humanoid poses and previewing motion clips.',
     paragraphs: [
-      'I built this editor to prepare motion capture clips for humanoid control. I can adjust a pose with inverse kinematics, interpolate between frames, and replay the result on a 3D robot model before testing it on hardware.',
+      'I built this editor to prepare motion capture clips for humanoid control. It can adjust a pose with inverse kinematics, interpolate between frames, and replay the result on a 3D robot model before testing it on hardware.',
     ],
     media: [
       { kind: 'video', src: base + 'projects/motion-editor/jump.mp4', poster: base + 'projects/motion-editor/jump.jpg', caption: 'Motion view, playback' },
@@ -102,14 +109,13 @@ export const projects: Project[] = [
     summary: 'Static posture torque analysis tool for design and inspect humanoid robot',
     paragraphs: [
       'I built this tool to see what the robot was doing when a joint’s torque changed. Viewing torque curves alongside the motion puts each peak in the context of a particular pose.',
-      'For example, during a kick, the same leg can be supporting the body, swinging forward or landing. The timing of a peak distinguishes those phases.',
     ],
   },
   {
     slug: 'physics2d',
     title: '2D Physics Engine',
     kind: 'Personal project',
-    period: '2021 · 2023',
+    period: '2021',
     summary: 'Very simple 2D physics engine for simulation and RL train environment',
     paragraphs: [
       'I built a 2D rigid-body simulator in C++ with a Qt and OpenGL viewer. The viewer lets me step through collisions and adjust how many iterations the solver uses for contacts and joints.',
@@ -149,7 +155,7 @@ export const projects: Project[] = [
     period: 'Apr – Jul 2017',
     summary: 'Autonomous track following with a microcontroller and various external sensors.',
     paragraphs: [
-      '모형차에 센서들을 부착해서 차선을 따라 트랙을 완주하게 하는 대회',
+      '',
     ],
     media: [
       { kind: 'image', src: base + 'projects/model-car-2017/car.webp', alt: 'Side view of the model car with its raised sensor mount', caption: 'Team MIE’s model car' },
